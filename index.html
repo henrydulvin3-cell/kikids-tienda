@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kikids | Tienda Infantil</title>
+
+    <!-- Bootstrap -->
+    <link 
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+        rel="stylesheet"
+    >
+
+    <!-- Iconos Bootstrap -->
+    <link 
+        rel="stylesheet" 
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Nuestro CSS -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         BARRA DE NAVEGACIÓN
+    ========================== -->
+
+    <header class="navbar-kikids">
+
+        <div class="logo-container">
+            <img src="img/logo.png" alt="Logo Kikids">
+        </div>
+        <!-- BOTÓN MENÚ PARA CELULAR -->
+
+<button
+    id="botonMenu"
+    class="menu-toggle"
+    aria-label="Abrir menú"
+    aria-expanded="false"
+>
+    <i class="bi bi-list"></i>
+</button>
+
+        <nav id="menuNavegacion">
+            <a href="#inicio" class="activo">INICIO</a>
+            <a href="#categorias">CATEGORÍAS</a>
+            <a href="#nosotros">NOSOTROS</a>
+            <a href="#noticias">NOTICIAS</a>
+            <a href="#invertir">INVIERTE CON</a>
+        </nav>
+
+        <div class="acciones">
+
+                <div class="buscador">
+
+                    <i class="bi bi-search"></i>
+
+                    <input 
+                        type="text" 
+                        id="buscador"
+                        placeholder="Buscar..."
+                        autocomplete="off"
+                    >
+
+                    <!-- RESULTADOS RÁPIDOS -->
+                    <div 
+                        id="resultadosBusqueda" 
+                        class="resultados-busqueda"
+                    ></div>
+
+                </div>
+
+            <button class="boton-carrito" id="botonCarrito">
+                <i class="bi bi-cart3"></i>
+                <span id="contadorCarrito">0</span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         INICIO / BANNER
+    ========================== -->
+
+    <main>
+
+        <section id="inicio" class="hero">
+
+            <img 
+                src="img/banner.png" 
+                alt="Descubre la magia de crecer con Kikids"
+            >
+
+        </section>
+
+
+        <!-- =========================
+             CATEGORÍAS
+        ========================== -->
+
+        <section id="categorias" class="categorias">
+
+            <h2>Explora nuestras categorías</h2>
+
+           <div class="categorias-grid">
+
+    <!-- JUGUETES -->
+    <div class="categoria categoria-click" data-categoria-destino="todos">
+
+        <img src="img/juguetes.png" alt="Juguetes">
+
+        <h3>Juguetes</h3>
+
+    </div>
+
+
+    <!-- EDUCATIVOS -->
+    <div class="categoria categoria-click" data-categoria-destino="educativos">
+
+        <img src="img/panta.png" alt="Educativos">
+
+        <h3>Educativos</h3>
+
+    </div>
+
+
+    <!-- VEHÍCULOS -->
+    <div class="categoria categoria-click" data-categoria-destino="vehiculos">
+
+        <img src="img/ropa.png" alt="Vehículos">
+
+        <h3>Vehículos</h3>
+
+    </div>
+
+
+    <!-- MUÑECAS -->
+    <div class="categoria categoria-click" data-categoria-destino="munecas">
+
+        <img src="img/decoracion.png" alt="Muñecas">
+
+        <h3>Muñecas</h3>
+
+    </div>
+
+</div>
+
+        </section>
+
+
+        <!-- =========================
+             PRODUCTOS DESTACADOS
+        ========================== -->
+
+        <section id="productos" class="productos">
+
+            <h2>PRODUCTOS DESTACADOS</h2>
+            <!-- FILTROS DE PRODUCTOS -->
+
+                <div class="filtros-productos">
+
+                    <button class="filtro activo" data-filtro="todos">
+                        Todos
+                    </button>
+
+                    <button class="filtro" data-filtro="peluches">
+                        🧸 Peluches
+                    </button>
+
+                    <button class="filtro" data-filtro="educativos">
+                        🧩 Educativos
+                    </button>
+
+                    <button class="filtro" data-filtro="vehiculos">
+                        🚗 Vehículos
+                    </button>
+
+                    <button class="filtro" data-filtro="munecas">
+                        👶 Muñecas
+                    </button>
+
+                </div>
+
+            <div class="productos-grid">
+                <!-- Producto 1 -->
+                <!-- Oso -->
+                    <article class="producto" data-categoria="peluches">
+
+                    <img src="img/oso.png" alt="Oso de Peluche">
+
+                    <h3>Oso de Peluche</h3>
+
+                    <p>Q.120.00</p>
+
+                    <button 
+                        class="agregar-carrito"
+                        data-nombre="Oso de Peluche"
+                        data-precio="120"
+                    >
+                        <i class="bi bi-cart-plus"></i>
+                        Agregar al carrito
+                    </button>
+
+                </article>
+
+
+                <!-- Producto 2 -->
+                <!-- Bloques -->
+                <article class="producto" data-categoria="educativos">
+
+                    <img src="img/bloques.png" alt="Bloques de Madera">
+
+                    <h3>Bloques de Madera</h3>
+
+                    <p>Q.80.00</p>
+
+                    <button 
+                        class="agregar-carrito"
+                        data-nombre="Bloques de Madera"
+                        data-precio="80"
+                    >
+                        <i class="bi bi-cart-plus"></i>
+                        Agregar al carrito
+                    </button>
+
+                </article>
+
+
+                <!-- Producto 3 -->
+                <!-- Carrito de Policía -->
+                <article class="producto" data-categoria="vehiculos">
+
+                    <img src="img/carro.png" alt="Carrito de Policía">
+
+                    <h3>Carrito de Policía</h3>
+
+                    <p>Q.95.00</p>
+
+                    <button 
+                        class="agregar-carrito"
+                        data-nombre="Carrito de Policía"
+                        data-precio="95"
+                    >
+                        <i class="bi bi-cart-plus"></i>
+                        Agregar al carrito
+                    </button>
+
+                </article>
+
+
+                <!-- Producto 4 -->
+                <!-- Muñeca -->
+                <article class="producto" data-categoria="munecas">
+
+                    <img src="img/muneca.png" alt="Muñeca Bebé">
+
+                    <h3>Muñeca Bebé</h3>
+
+                    <p>Q.150.00</p>
+
+                    <button 
+                        class="agregar-carrito"
+                        data-nombre="Muñeca Bebé"
+                        data-precio="150"
+                    >
+                        <i class="bi bi-cart-plus"></i>
+                        Agregar al carrito
+                    </button>
+
+                </article>
+
+
+                <!-- Producto 5 -->
+                <!-- Rompecabezas -->
+                <article class="producto" data-categoria="educativos">
+
+                    <img src="img/puzzle.png" alt="Rompecabezas">
+
+                    <h3>Rompecabezas</h3>
+
+                    <p>Q.70.00</p>
+
+                    <button 
+                        class="agregar-carrito"
+                        data-nombre="Rompecabezas"
+                        data-precio="70"
+                    >
+                        <i class="bi bi-cart-plus"></i>
+                        Agregar al carrito
+                    </button>
+
+                </article>
+
+
+                <!-- Producto 6 -->
+                <!-- Torre Apilable -->
+                <article class="producto" data-categoria="educativos">
+
+                    <img src="img/torre.png" alt="Torre Apilable">
+
+                    <h3>Torre Apilable</h3>
+
+                    <p>Q.65.00</p>
+
+                    <button 
+                        class="agregar-carrito"
+                        data-nombre="Torre Apilable"
+                        data-precio="65"
+                    >
+                        <i class="bi bi-cart-plus"></i>
+                        Agregar al carrito
+                    </button>
+
+                </article>
+
+            </div>
+            <div id="sinResultados" class="sin-resultados">
+
+                    <div class="sin-resultados-icono">
+                        🔍
+                    </div>
+
+                    <h3>No encontramos productos</h3>
+
+                    <p>
+                        Intenta buscar otro juguete o selecciona otra categoría.
+                    </p>
+
+                </div>
+
+        </section>
+
+
+        <!-- =========================
+             NOSOTROS
+        ========================== -->
+
+        <section id="nosotros" class="seccion-info">
+
+            <h2>Sobre Kikids</h2>
+
+            <p>
+                En Kikids creemos que cada etapa de la infancia
+                está llena de momentos mágicos. Ofrecemos juguetes,
+                ropa y productos pensados para acompañar a los
+                pequeños en cada aventura.
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             NOTICIAS
+        ========================== -->
+
+        <section id="noticias" class="seccion-info">
+
+            <h2>Noticias</h2>
+
+            <p>
+                Descubre nuestros nuevos productos, promociones
+                y novedades.
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             INVIERTE CON KIKIDS
+        ========================== -->
+
+        <section id="invertir" class="seccion-info">
+
+            <h2>Invierte con Kikids</h2>
+
+            <p>
+                Conoce las oportunidades de crecimiento y
+                colaboración que Kikids tiene para ti.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+        <div>
+            <i class="bi bi-instagram"></i>
+            <i class="bi bi-facebook"></i>
+            <span>Kikids</span>
+        </div>
+
+        <div>
+            <i class="bi bi-globe"></i>
+            <span>www.kikids.com</span>
+        </div>
+
+        <div>
+            <i class="bi bi-telephone-fill"></i>
+            <span>info 05120 456 320</span>
+        </div>
+
+    </footer>
+    <!-- ==================================================
+     FONDO OSCURO DEL CARRITO
+================================================== -->
+
+<div id="overlayCarrito" class="overlay-carrito"></div>
+
+
+<!-- ==================================================
+     CARRITO LATERAL
+================================================== -->
+
+<aside id="panelCarrito" class="panel-carrito">
+
+    <div class="carrito-header">
+
+        <div>
+            <h2>Tu carrito 🛒</h2>
+            <p>Revisa tus productos</p>
+        </div>
+
+        <button id="cerrarCarrito" class="cerrar-carrito">
+            <i class="bi bi-x-lg"></i>
+        </button>
+
+    </div>
+
+
+    <!-- Productos agregados -->
+
+    <div id="listaCarrito" class="lista-carrito"></div>
+
+
+    <!-- Carrito vacío -->
+
+    <div id="carritoVacio" class="carrito-vacio">
+
+        <i class="bi bi-cart-x"></i>
+
+        <h3>Tu carrito está vacío</h3>
+
+        <p>
+            Agrega algunos productos para comenzar tu compra.
+        </p>
+
+    </div>
+
+
+    <!-- Parte inferior -->
+
+    <div id="carritoFooter" class="carrito-footer">
+
+        <div class="resumen-linea">
+            <span>Subtotal</span>
+            <span id="subtotalCarrito">Q.0.00</span>
+        </div>
+
+        <div class="resumen-linea envio">
+            <span>Envío</span>
+            <span>Gratis</span>
+        </div>
+
+        <hr>
+
+        <div class="resumen-linea total">
+            <span>Total</span>
+            <span id="totalCarrito">Q.0.00</span>
+        </div>
+
+        <button id="finalizarCompra" class="btn-finalizar">
+            <i class="bi bi-bag-check"></i>
+            Finalizar compra
+        </button>
+
+        <button id="vaciarCarrito" class="btn-vaciar">
+            <i class="bi bi-trash3"></i>
+            Vaciar carrito
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- ==================================================
+     CHECKOUT / PAGO
+================================================== -->
+
+<div id="modalPago" class="modal-pago">
+
+    <div class="checkout">
+
+        <button id="cerrarPago" class="cerrar-pago">
+            <i class="bi bi-x-lg"></i>
+        </button>
+
+
+        <div class="checkout-header">
+
+            <div class="checkout-icono">
+                <i class="bi bi-bag-heart"></i>
+            </div>
+
+            <h2>Finalizar compra</h2>
+
+            <p>
+                Selecciona tu método de pago
+            </p>
+
+        </div>
+
+
+        <!-- TOTAL -->
+
+        <div class="total-checkout">
+
+            <span>Total a pagar</span>
+
+            <strong id="totalPago">
+                Q.0.00
+            </strong>
+
+        </div>
+
+
+        <!-- MÉTODOS -->
+
+        <div class="metodos-pago">
+
+            <label class="metodo activo">
+
+                <input
+                    type="radio"
+                    name="metodoPago"
+                    value="tarjeta"
+                    checked
+                >
+
+                <div class="metodo-icono">
+                    <i class="bi bi-credit-card"></i>
+                </div>
+
+                <div>
+                    <strong>Tarjeta</strong>
+                    <span>Crédito o débito</span>
+                </div>
+
+                <i class="bi bi-check-circle-fill check"></i>
+
+            </label>
+
+
+            <label class="metodo">
+
+                <input
+                    type="radio"
+                    name="metodoPago"
+                    value="paypal"
+                >
+
+                <div class="metodo-icono paypal-icono">
+                    P
+                </div>
+
+                <div>
+                    <strong>PayPal</strong>
+                    <span>Pago mediante PayPal</span>
+                </div>
+
+                <i class="bi bi-check-circle-fill check"></i>
+
+            </label>
+
+        </div>
+
+
+        <!-- ==================================================
+             FORMULARIO TARJETA
+        ================================================== -->
+
+        <div id="pagoTarjeta" class="pago-tarjeta">
+
+            <div class="campo">
+
+                <label>Nombre del titular</label>
+
+                <div class="input-pago">
+
+                    <i class="bi bi-person"></i>
+
+                    <input
+                        id="nombreTarjeta"
+                        type="text"
+                        placeholder="Nombre completo"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label>Número de tarjeta</label>
+
+                <div class="input-pago">
+
+                    <i class="bi bi-credit-card-2-front"></i>
+
+                    <input
+                        id="numeroTarjeta"
+                        type="text"
+                        maxlength="19"
+                        placeholder="0000 0000 0000 0000"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="campos-dobles">
+
+                <div class="campo">
+
+                    <label>Vencimiento</label>
+
+                    <input
+                        id="vencimientoTarjeta"
+                        type="text"
+                        maxlength="5"
+                        placeholder="MM/AA"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label>CVV</label>
+
+                    <input
+                        id="cvvTarjeta"
+                        type="password"
+                        maxlength="4"
+                        placeholder="***"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="tarjetas-aceptadas">
+
+                <span>Pago seguro</span>
+
+                <div>
+                    <strong>VISA</strong>
+                    <strong>Mastercard</strong>
+                </div>
+
+            </div>
+
+
+            <button id="pagarTarjeta" class="btn-pagar">
+
+                <i class="bi bi-lock-fill"></i>
+
+                Pagar ahora
+
+            </button>
+
+        </div>
+
+
+        <!-- ==================================================
+             PAYPAL
+        ================================================== -->
+
+        <div id="pagoPaypal" class="pago-paypal">
+
+            <div class="paypal-logo">
+
+                <span class="paypal-p1">Pay</span><span class="paypal-p2">Pal</span>
+
+            </div>
+
+            <p>
+                Serás dirigido a PayPal para completar tu compra.
+            </p>
+
+            <button id="pagarPaypal" class="btn-paypal">
+
+                <strong>Pay</strong>Pal
+
+            </button>
+
+        </div>
+
+
+        <p class="seguridad">
+
+            <i class="bi bi-shield-check"></i>
+
+            Tus datos están protegidos.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     COMPRA EXITOSA
+================================================== -->
+
+<div id="modalExito" class="modal-exito">
+
+    <div class="compra-exitosa">
+
+        <div class="check-exito">
+            <i class="bi bi-check-lg"></i>
+        </div>
+
+        <h2>¡Compra realizada!</h2>
+
+        <p>
+            Gracias por comprar en Kikids.
+            Tu pedido ha sido registrado correctamente.
+        </p>
+
+        <div class="numero-pedido">
+
+            Pedido
+
+            <strong id="numeroPedido">
+                #KIKIDS0001
+            </strong>
+
+        </div>
+
+        <button id="continuarComprando">
+            Seguir comprando
+        </button>
+
+    </div>
+
+</div>
+<!-- ==================================================
+     DETALLE DEL PRODUCTO
+================================================== -->
+
+<div id="modalProducto" class="modal-producto">
+
+    <div class="detalle-producto">
+
+        <!-- CERRAR -->
+        <button id="cerrarProducto" class="cerrar-producto">
+            <i class="bi bi-x-lg"></i>
+        </button>
+
+
+        <!-- IMAGEN -->
+        <div class="detalle-imagen">
+
+            <span id="etiquetaProducto" class="etiqueta-producto">
+                DESTACADO
+            </span>
+
+            <img
+                id="imagenDetalle"
+                src=""
+                alt="Producto"
+            >
+
+        </div>
+
+
+        <!-- INFORMACIÓN -->
+        <div class="detalle-info">
+
+            <span id="categoriaDetalle" class="detalle-categoria">
+                JUGUETES
+            </span>
+
+            <h2 id="nombreDetalle">
+                Producto
+            </h2>
+
+
+            <!-- ESTRELLAS -->
+            <div class="detalle-estrellas">
+
+                <span>★★★★★</span>
+
+                <small>
+                    (5.0)
+                </small>
+
+            </div>
+
+
+            <!-- PRECIO -->
+            <div id="precioDetalle" class="detalle-precio">
+                Q.0.00
+            </div>
+
+
+            <!-- DESCRIPCIÓN -->
+            <p id="descripcionDetalle" class="detalle-descripcion">
+                Descripción del producto.
+            </p>
+
+
+            <!-- DATOS -->
+            <div class="detalle-datos">
+
+                <div>
+
+                    <i class="bi bi-people"></i>
+
+                    <span>
+                        Edad recomendada
+                        <strong id="edadDetalle">3+ años</strong>
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <i class="bi bi-box-seam"></i>
+
+                    <span>
+                        Disponibilidad
+                        <strong
+                            id="stockDetalle"
+                            class="stock-disponible"
+                        >
+                            Disponible
+                        </strong>
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CANTIDAD -->
+            <div class="detalle-cantidad">
+
+                <span>Cantidad</span>
+
+                <div class="selector-cantidad">
+
+                    <button id="menosDetalle">
+                        −
+                    </button>
+
+                    <span id="cantidadDetalle">
+                        1
+                    </span>
+
+                    <button id="masDetalle">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- AGREGAR -->
+            <button
+                id="agregarDesdeDetalle"
+                class="agregar-desde-detalle"
+            >
+
+                <i class="bi bi-cart-plus"></i>
+
+                Agregar al carrito
+
+            </button>
+
+
+            <!-- BENEFICIOS -->
+            <div class="beneficios-producto">
+
+                <span>
+                    <i class="bi bi-truck"></i>
+                    Envío disponible
+                </span>
+
+                <span>
+                    <i class="bi bi-shield-check"></i>
+                    Compra segura
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    <!-- JavaScript -->
+    <script src="js/carrito.js"></script>
+
+</body>
+</html>
